@@ -2,6 +2,8 @@
 // Copyright (c) algernon (K. Algernon A. Sheppard). All rights reserved.
 // Licensed under the MIT license. See LICENSE.txt file in the project root for full license information.
 // </copyright>
+using AlgernonCommons;
+using UnityEngine;
 
 namespace EightyOne2
 {
@@ -18,9 +20,26 @@ namespace EightyOne2
             UILabels.AddLabel(this, 5f, 5f,
                 "Unlimited Outside Connections Revisited has been enabled");
 
-            UILabels.AddLabel(this, 5f, 25f,
+
+            var status = UILabels.AddLabel(this, 5f, 25f,
                 "Current loaded status is: " + (Loading.IsLoaded ? "loaded" : "unloaded (not in game)"));
 
+            var refreshBtn = UIButtons.AddButton(this, 5f, 50f,
+                text: "Refresh Connections", tooltip: "Refresh Connections");
+            // Disallow refresh when not ingame
+            refreshBtn.isEnabled = Loading.IsLoaded;
+            refreshBtn.eventClicked += Refresh;
+        private void Refresh(UIComponent component, UIMouseEventParameter eventparam)
+        {
+            Logging.KeyMessage("Clicked the Refresh button");
+            try
+            {
+                RefreshConnections.RefreshAllConnections();
+            }
+            catch (System.Exception exception)
+            {
+                Logging.LogException(exception, "Refresh Connections");
+            }
         }
     }
 }
