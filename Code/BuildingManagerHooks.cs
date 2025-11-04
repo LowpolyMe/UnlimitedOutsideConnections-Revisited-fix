@@ -41,16 +41,16 @@ namespace UOCRevisited
             foreach (ushort serviceID in serviceBuildings)
             {
                 // Check if this building has transport line info.
-                if (buildingBuffer[buildingID].Info.GetAI() is TransportStationAI stationAI)
+                if (buildingBuffer[serviceID].Info.GetAI() is TransportStationAI stationAI)
                 {
-                    if (stationAI.m_transportLineInfo == null || (buildingBuffer[buildingID].m_flags & Building.Flags.Downgrading) != 0)
+                    if (stationAI.m_transportLineInfo == null || (buildingBuffer[serviceID].m_flags & Building.Flags.Downgrading) != 0)
                     {
                         // No transport line info or building is downgrading - CreateConnectionLines will return without doing anything, so just skip to next building.
                         continue;
                     }
 
                     // Create connection line to/from new outside connection.
-                    buildingBuffer[buildingID].m_flags |= Building.Flags.IncomingOutgoing;
+                    buildingBuffer[serviceID].m_flags |= Building.Flags.IncomingOutgoing;
                     Patches.TransportStationAIPatch.CreateConnectionLines(stationAI, buildingID, ref buildingBuffer[buildingID]);
 
                     // Release building's existing service vehicles.
